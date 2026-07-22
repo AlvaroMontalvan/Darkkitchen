@@ -1,0 +1,380 @@
+:root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1c232d;
+    --border: #262d38;
+    --text: #e6edf3;
+    --muted: #8b97a6;
+    --recibido: #f5a524;
+    --preparacion: #3b82f6;
+    --listo: #22c55e;
+    --entregado: #64748b;
+    --surface-3: #212a35;
+    --radius: 14px;
+    --shadow: 0 6px 22px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 80% -10%, #1a2230 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.roles { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.roles__label { color: var(--muted); font-size: .78rem; margin-right: .2rem; }
+
+.role {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 600;
+    padding: .42rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: color .15s, border-color .15s, background .15s;
+}
+.role:hover { color: var(--text); border-color: #3a4350; }
+.role--on { color: #0e1116; background: var(--text); border-color: var(--text); }
+
+.aviso {
+    margin: 1rem 1.8rem 0;
+    padding: .8rem 1rem;
+    border-radius: 10px;
+    font-size: .88rem;
+}
+.aviso--error {
+    background: rgba(239, 68, 68, .12);
+    border: 1px solid rgba(239, 68, 68, .4);
+    color: #fca5a5;
+}
+
+/* ---------- Fila de accion, transparente, sobre el fondo principal ---------- */
+.tablero-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: .7rem;
+    padding: 1rem 1.8rem 0;
+    margin-bottom: 1rem;
+}
+
+/* ---------- Columnas del tablero, sueltas sobre el fondo, sin recuadro ---------- */
+.tablero {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1rem;
+    padding: 0 1.8rem 2.5rem;
+}
+
+.col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent, var(--border));
+    border-radius: var(--radius);
+    padding: 1rem;
+    min-height: 200px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+}
+.col--RECIBIDO { --accent: var(--recibido); }
+.col--EN_PREPARACION { --accent: var(--preparacion); }
+.col--LISTO { --accent: var(--listo); }
+.col--ENTREGADO { --accent: var(--entregado); }
+
+.col__head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: .7rem;
+    border-bottom: 1px solid var(--border);
+}
+.col__head h2 {
+    margin: 0; font-size: .92rem; text-transform: uppercase;
+    font-weight: 800; letter-spacing: .06em; color: var(--accent);
+}
+.col__head-derecha { display: flex; align-items: center; gap: .5rem; }
+.col__count {
+    min-width: 26px; text-align: center;
+    font-size: .78rem; font-weight: 800;
+    padding: .12rem .5rem; border-radius: 999px;
+    background: var(--surface-2); color: var(--text);
+}
+
+/* Icono discreto para abrir el historial completo de la columna ENTREGADO. */
+.btn-historial {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px;
+    cursor: pointer; border: none; border-radius: 7px;
+    background: transparent; color: var(--muted);
+    transition: color .15s, background .15s;
+}
+.btn-historial svg { width: 15px; height: 15px; }
+.btn-historial:hover, .btn-historial:focus-visible { color: var(--text); background: var(--surface-2); }
+
+.col__cards { display: flex; flex-direction: column; gap: .9rem; }
+.col__empty { color: var(--muted); font-size: .82rem; font-style: italic; }
+
+/* ---------- Tickets independientes: cada uno flota por separado (separacion
+   constante via .col__cards gap) y luce sierra propia arriba y abajo -- ya no
+   hay logica condicional de primer/ultimo/unico elemento ni solape entre
+   tarjetas contiguas, todas usan exactamente el mismo patron simetrico. ---------- */
+.ticket-card {
+    --ticket-clip: polygon(
+        0% 0px, 3.571% 6px, 7.143% 0px, 10.714% 6px, 14.286% 0px, 17.857% 6px,
+        21.429% 0px, 25% 6px, 28.571% 0px, 32.143% 6px, 35.714% 0px, 39.286% 6px,
+        42.857% 0px, 46.429% 6px, 50% 0px, 53.571% 6px, 57.143% 0px, 60.714% 6px,
+        64.286% 0px, 67.857% 6px, 71.429% 0px, 75% 6px, 78.571% 0px, 82.143% 6px,
+        85.714% 0px, 89.286% 6px, 92.857% 0px, 96.429% 6px, 100% 0px,
+        100% 100%, 96.429% calc(100% - 6px), 92.857% 100%, 89.286% calc(100% - 6px),
+        85.714% 100%, 82.143% calc(100% - 6px), 78.571% 100%, 75% calc(100% - 6px),
+        71.429% 100%, 67.857% calc(100% - 6px), 64.286% 100%, 60.714% calc(100% - 6px),
+        57.143% 100%, 53.571% calc(100% - 6px), 50% 100%, 46.429% calc(100% - 6px),
+        42.857% 100%, 39.286% calc(100% - 6px), 35.714% 100%, 32.143% calc(100% - 6px),
+        28.571% 100%, 25% calc(100% - 6px), 21.429% 100%, 17.857% calc(100% - 6px),
+        14.286% 100%, 10.714% calc(100% - 6px), 7.143% 100%, 3.571% calc(100% - 6px),
+        0% 100%
+    );
+    /* Membrete: zigzag arriba (calza con el borde superior del ticket), linea
+       recta abajo (donde se une con el cuerpo oscuro). */
+    --membrete-clip: polygon(
+        0% 0px, 3.571% 6px, 7.143% 0px, 10.714% 6px, 14.286% 0px, 17.857% 6px,
+        21.429% 0px, 25% 6px, 28.571% 0px, 32.143% 6px, 35.714% 0px, 39.286% 6px,
+        42.857% 0px, 46.429% 6px, 50% 0px, 53.571% 6px, 57.143% 0px, 60.714% 6px,
+        64.286% 0px, 67.857% 6px, 71.429% 0px, 75% 6px, 78.571% 0px, 82.143% 6px,
+        85.714% 0px, 89.286% 6px, 92.857% 0px, 96.429% 6px, 100% 0px,
+        100% 100%, 0% 100%
+    );
+    /* Cuerpo: linea recta arriba (donde se une con el membrete), zigzag abajo
+       (calza con el borde inferior del ticket). */
+    --body-clip: polygon(
+        0% 0px, 100% 0px,
+        100% 100%, 96.429% calc(100% - 6px), 92.857% 100%, 89.286% calc(100% - 6px),
+        85.714% 100%, 82.143% calc(100% - 6px), 78.571% 100%, 75% calc(100% - 6px),
+        71.429% 100%, 67.857% calc(100% - 6px), 64.286% 100%, 60.714% calc(100% - 6px),
+        57.143% 100%, 53.571% calc(100% - 6px), 50% 100%, 46.429% calc(100% - 6px),
+        42.857% 100%, 39.286% calc(100% - 6px), 35.714% 100%, 32.143% calc(100% - 6px),
+        28.571% 100%, 25% calc(100% - 6px), 21.429% 100%, 17.857% calc(100% - 6px),
+        14.286% 100%, 10.714% calc(100% - 6px), 7.143% 100%, 3.571% calc(100% - 6px),
+        0% 100%
+    );
+    position: relative;
+    height: 128px;
+    background: var(--border);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+    transition: transform .15s ease, box-shadow .15s ease;
+    animation: aparece .25s ease both;
+    clip-path: var(--ticket-clip);
+}
+.ticket-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .38);
+    z-index: 2;
+}
+
+/* ---------- Membrete de marca: bloque solido en el extremo superior, unico
+   lugar de la tarjeta que lleva el color original y vibrante del restaurante.
+   El color de texto se calcula por ticket (blanco o gris muy oscuro) segun el
+   brillo de esa marca especifica (ColorMarca.textoLegibleSobre en la JSP),
+   inyectado via estilo inline; el valor de aca es solo un respaldo. ---------- */
+.ticket-card__membrete {
+    position: absolute;
+    inset: 2px 2px auto 2px;
+    height: 32px;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: .4rem;
+    background: var(--marca, var(--muted));
+    color: #fff;
+    clip-path: var(--membrete-clip);
+}
+.ticket-card__marca {
+    margin: 0;
+    max-width: calc(100% - 1rem);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: .72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: 1.1;
+}
+
+/* ---------- Cuerpo neutro: fondo solido #232A35 identico en todos los tickets,
+   sin importar la marca, para no fatigar la vista en un pase de cocina de
+   muchas horas. Aloja unicamente el plato (protagonista), el numero de pedido
+   y los botones laterales -- estos ultimos anclados a la altura de este cuerpo,
+   no a la del ticket completo. ---------- */
+.ticket-card__body {
+    position: absolute;
+    inset: 34px 2px 2px 2px;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .9rem 2.5rem .5rem;
+    background: #232A35;
+    clip-path: var(--body-clip);
+}
+
+/* ---------- Contenido central del cuerpo: el plato es el protagonista absoluto
+   (texto mas grande y audaz) y el numero de pedido es el detalle mas sutil
+   debajo. Anclado al centro geometrico exacto del cuerpo via su padding fijo y
+   centrado flex; los botones son position:absolute y jamas desplazan este
+   bloque. El padding-top del cuerpo (.9rem) le da espacio de respiro frente a
+   la linea recta que lo separa del membrete. ---------- */
+.ticket-card__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: .2rem;
+    min-width: 0;
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+}
+.ticket-card__plato {
+    margin: 0;
+    max-width: 100%;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: #fff;
+    font-size: 1.32rem;
+    font-weight: 800;
+    line-height: 1.22;
+}
+.ticket-card__id {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #b7c1cc;
+    font-size: .68rem;
+    font-weight: 600;
+}
+
+/* ---------- Navegacion lateral: flotan sobre el cuerpo oscuro, ancladas a sus
+   bordes izquierdo/derecho y centradas en el eje vertical de ese cuerpo (no del
+   ticket completo, que incluye el membrete). Al ser position:absolute quedan
+   fuera del flujo, asi que su presencia o tamano jamas desplaza el plato/numero. ---------- */
+.ticket-card__nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ticket-card__nav--retro { left: .6rem; }
+.ticket-card__nav--avanzar { right: .6rem; }
+
+/* ---------- Botones de accion: mismo tamano compacto de antes, pero con mucha
+   mas intensidad de color/brillo para que destaquen sobre el fondo tintado. ---------- */
+.btn-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 26px;
+    cursor: pointer;
+    border: none;
+    border-radius: 50%;
+    color: #fff;
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 90%, transparent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+    opacity: 1;
+    transition: transform .12s, filter .12s, background .15s, border-color .15s, box-shadow .15s;
+}
+.btn-icon svg { width: 12px; height: 12px; }
+.btn-icon:hover { filter: brightness(1.15); }
+.btn-icon:active { transform: scale(.94); }
+.btn-icon:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.btn-icon--retro {
+    background: rgba(255, 255, 255, .22);
+    border: 1px solid rgba(255, 255, 255, .55);
+    color: #fff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, .25);
+}
+.btn-icon--retro:hover { border-color: #fff; background: rgba(255, 255, 255, .32); filter: none; }
+.btn-icon--cargando { opacity: .55; cursor: wait; animation: latido 1s ease-in-out infinite; }
+
+.card__done {
+    display: inline-block; margin-top: .1rem;
+    font-size: .74rem; color: var(--entregado); font-weight: 600;
+}
+
+/* ---------- Modal de historial completo de entregados ---------- */
+.modal--historial {
+    width: 100%; max-width: 640px; max-height: 82vh;
+    display: flex; flex-direction: column;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 14px);
+    box-shadow: var(--shadow);
+    animation: aparece .18s ease both;
+    overflow: hidden;
+}
+.modal--historial__cabecera {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+.modal--historial__cabecera h2 {
+    margin: 0; font-size: 1.05rem; text-align: center;
+}
+.btn-cerrar-modal {
+    position: absolute; right: 1rem; top: 50%; transform: translateY(-50%);
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px;
+    cursor: pointer; border: none; border-radius: 8px;
+    background: transparent; color: var(--muted);
+    transition: color .15s, background .15s;
+}
+.btn-cerrar-modal svg { width: 16px; height: 16px; }
+.btn-cerrar-modal:hover, .btn-cerrar-modal:focus-visible { color: var(--text); background: var(--surface-2); }
+
+.modal--historial__cuerpo { padding: 1.2rem 1.5rem 1.5rem; overflow-y: auto; }
+
+.tabla-historial { width: 100%; border-collapse: collapse; font-size: .86rem; }
+.tabla-historial th {
+    text-align: left; color: var(--muted); font-weight: 700;
+    font-size: .74rem; text-transform: uppercase; letter-spacing: .04em;
+    padding: 0 .6rem .6rem; border-bottom: 1px solid var(--border);
+}
+.tabla-historial td {
+    padding: .6rem; border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+.tabla-historial tr:last-child td { border-bottom: none; }
+
+.pase-bottom { padding: 0 1.8rem 2.5rem; }
+.pase-bottom a { color: var(--preparacion); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.pase-bottom a:hover { text-decoration: underline; }
+
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes latido { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+@media (max-width: 900px) {
+    .tablero { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+    .tablero { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

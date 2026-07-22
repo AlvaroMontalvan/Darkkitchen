@@ -1,0 +1,452 @@
+:root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1c232d;
+    --border: #262d38;
+    --text: #e6edf3;
+    --muted: #8b97a6;
+    --ok: #22c55e;
+    --warn: #f5a524;
+    --error: #ef4444;
+    --radius: 14px;
+    --shadow: 0 6px 22px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 80% -10%, #1a2230 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.inv-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 600;
+    padding: .42rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: color .15s, border-color .15s;
+}
+.inv-nav a:hover { color: var(--text); border-color: var(--muted); }
+
+.inv-main {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.4rem;
+    padding: 1.8rem;
+    align-items: start;
+}
+
+/* La vista de inventario (grid de tarjetas) usa todo el ancho disponible. */
+.inv-main--grid {
+    display: block;
+    padding: 1.8rem;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.75rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+
+.panel h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+.panel__hint { margin: -.6rem 0 1rem; color: var(--muted); font-size: .85rem; }
+
+/* ---------- Indicador de estado del stock (punto de color) ---------- */
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+    margin-right: .5rem;
+    vertical-align: middle;
+    flex: none;
+}
+.status-dot--rojo { background: var(--error); box-shadow: 0 0 0 3px rgba(239, 68, 68, .18); }
+.status-dot--amarillo { background: var(--warn); box-shadow: 0 0 0 3px rgba(245, 165, 36, .18); }
+.status-dot--verde { background: var(--ok); box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+
+/* ---------- Barra de herramientas unica: busqueda/filtros a la izquierda, acciones a la derecha ---------- */
+.inv-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+.inv-toolbar__buscar {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.inv-toolbar__buscar .buscador { margin-bottom: 0; flex: 0 1 260px; max-width: 300px; }
+.inv-toolbar__acciones { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; flex-shrink: 0; }
+
+/* ---------- Filtros interactivos por nivel de stock ---------- */
+.filtros-stock {
+    display: flex;
+    gap: .5rem;
+    flex-wrap: wrap;
+}
+.filtro-pill {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .45rem .95rem;
+    font-size: .82rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.filtro-pill:hover { color: var(--text); border-color: var(--muted); }
+.filtro-pill.is-on { color: var(--text); background: var(--surface-2); border-color: var(--muted); }
+.filtro-pill--rojo.is-on { color: var(--error); border-color: var(--error); }
+.filtro-pill--amarillo.is-on { color: var(--warn); border-color: var(--warn); }
+.filtro-pill--verde.is-on { color: var(--ok); border-color: var(--ok); }
+
+/* ---------- Cuadricula de tarjetas de insumo ---------- */
+.insumos-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.insumo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* Altura fija (no min-height): todas las tarjetas miden igual sin importar la fila en la que caigan. */
+    height: 192px;
+    /* Fondo mas claro que el panel contenedor (--surface) para dar sensacion de elevacion/profundidad. */
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.1rem 1.2rem;
+    transition: all 0.3s ease;
+}
+.insumo-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .35);
+    z-index: 2;
+}
+.insumo-card--rojo {
+    border-left-color: var(--error);
+    background: linear-gradient(rgba(239, 68, 68, .08), rgba(239, 68, 68, .08)), var(--surface-2);
+}
+.insumo-card--amarillo {
+    border-left-color: var(--warn);
+    background: linear-gradient(rgba(245, 165, 36, .08), rgba(245, 165, 36, .08)), var(--surface-2);
+}
+.insumo-card--verde {
+    border-left-color: var(--ok);
+    background: linear-gradient(rgba(34, 197, 94, .05), rgba(34, 197, 94, .05)), var(--surface-2);
+}
+
+.insumo-card__estado {
+    position: absolute;
+    top: .9rem;
+    right: .9rem;
+    width: 11px;
+    height: 11px;
+    min-width: 11px;
+    margin-right: 0;
+}
+
+/* Icono de editar (lapiz), discreto en la esquina superior izquierda. */
+.insumo-card__editar {
+    position: absolute;
+    top: .55rem;
+    left: .55rem;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .55;
+    transition: opacity .15s, background .15s, color .15s;
+}
+.insumo-card__editar:hover,
+.insumo-card__editar:focus-visible { opacity: 1; background: var(--surface-2); color: var(--text); }
+
+/* Icono de eliminar (basurero), junto al de editar en la misma esquina. */
+.insumo-card__eliminar {
+    position: absolute;
+    top: .55rem;
+    left: 2.15rem;
+    width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .55;
+    transition: opacity .15s, background .15s, color .15s;
+}
+.insumo-card__eliminar:hover,
+.insumo-card__eliminar:focus-visible { opacity: 1; background: var(--surface-2); color: var(--error); }
+
+.insumo-card__nombre {
+    margin: 1.35rem 1.3rem 0 0;
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.insumo-card__cantidad {
+    display: flex;
+    align-items: center;
+    margin-top: .5rem;
+}
+.insumo-card__cantidad-valor {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--text);
+}
+/* El numero de cantidad adopta el color semantico del estado: mas visible que el punto/borde solos. */
+.insumo-card--rojo .insumo-card__cantidad-valor { color: var(--error); }
+.insumo-card--amarillo .insumo-card__cantidad-valor { color: var(--warn); }
+.insumo-card--verde .insumo-card__cantidad-valor { color: var(--ok); }
+
+.insumo-card__unidad {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: .3rem;
+}
+
+/* ---------- Acciones rapidas de stock (icono), a la derecha del numero de cantidad ---------- */
+.insumo-card__stock-acciones {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    margin-left: auto;
+    padding-left: .5rem;
+}
+.insumo-card__stock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, transform .08s;
+}
+.insumo-card__stock-btn svg { width: 15px; height: 15px; }
+.insumo-card__stock-btn:active { transform: translateY(1px); }
+.insumo-card__stock-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.insumo-card__stock-btn--add { color: var(--ok); }
+.insumo-card__stock-btn--add:hover, .insumo-card__stock-btn--add:focus-visible {
+    background: rgba(34, 197, 94, .14); border-color: var(--ok);
+}
+.insumo-card__stock-btn--reduce { color: var(--error); }
+.insumo-card__stock-btn--reduce:hover, .insumo-card__stock-btn--reduce:focus-visible {
+    background: rgba(239, 68, 68, .14); border-color: var(--error);
+}
+
+.insumo-card__minimo {
+    margin-top: .5rem;
+    margin-bottom: .6rem;
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+.vacio { color: var(--muted); text-align: center; padding: 1.2rem; }
+.vacio--filtro { grid-column: 1 / -1; }
+
+/* ---------- Buscador con icono ---------- */
+.buscador { position: relative; margin-bottom: 1rem; }
+.buscador::before {
+    content: "\1F50D";
+    position: absolute;
+    left: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .8rem;
+    opacity: .55;
+    pointer-events: none;
+}
+.input-filtro {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .6rem .8rem .6rem 2.3rem;
+    color: var(--text);
+    font-size: .88rem;
+    font-family: inherit;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.input-filtro::placeholder { color: var(--muted); }
+.input-filtro:hover { border-color: var(--muted); }
+.input-filtro:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .35);
+}
+
+.unidad-hint { font-weight: 400; color: var(--muted); }
+.stock-disponible-hint { margin: -.4rem 0 0; }
+
+.form { display: grid; gap: .85rem; width: 100%; min-width: 0; }
+.form label {
+    display: grid;
+    gap: .35rem;
+    font-size: .82rem;
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 0;
+}
+.form input, .form select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    color: var(--text);
+    font-size: .92rem;
+    font-family: inherit;
+    transition: border-color .15s, box-shadow .15s;
+}
+.form input:focus, .form select:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .35);
+}
+
+/* ---------- Modales de stock (Añadir / Reducir): titulo centrado y con color semantico,
+   ademas de un display de solo lectura para el insumo en lugar de un select ---------- */
+.modal__titulo-centrado { text-align: center; margin: 0 0 1rem; }
+.modal__titulo--add { color: var(--ok); }
+.modal__titulo--reduce { color: var(--warn); }
+
+.modal__insumo-display { display: grid; gap: .35rem; }
+.modal__insumo-label {
+    font-size: .82rem; color: var(--muted); font-weight: 600;
+}
+.modal__insumo-nombre {
+    display: block;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* El foco de "Cantidad" adopta el color semantico del modal: verde para añadir, ambar para reducir. */
+.modal--stock-add .form input:focus {
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .35);
+}
+.modal--stock-reduce .form input:focus {
+    box-shadow: 0 0 0 3px rgba(245, 165, 36, .35);
+}
+
+.btn {
+    display: inline-block;
+    margin-top: .3rem;
+    padding: .7rem 1rem;
+    border: none;
+    border-radius: 10px;
+    font-size: .92rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    color: #0e1116;
+    transition: transform .08s, filter .15s, background .15s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.btn--ok { background: var(--ok); }
+.btn--warn { background: var(--warn); }
+.btn--danger { background: var(--error); color: #ffffff; }
+
+.btn--sm { padding: .55rem .9rem; font-size: .82rem; margin-top: 0; }
+
+/* Boton "Eliminar insumo": texto/borde rojo, separado visualmente del guardado. */
+.btn--danger-ghost {
+    background: transparent;
+    color: var(--error);
+    border: 1px solid rgba(239, 68, 68, .5);
+    margin-top: 0;
+}
+.btn--danger-ghost:hover { background: rgba(239, 68, 68, .1); filter: none; }
+
+/* ---------- Modal generico (crear / editar / confirmar) ---------- */
+.modal__acciones--split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+.modal__acciones-derecha { display: flex; gap: .6rem; }
+
+@media (max-width: 1400px) {
+    .insumos-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 860px) {
+    .inv-main { grid-template-columns: 1fr; }
+    .inv-toolbar { justify-content: stretch; }
+    .inv-toolbar__acciones { justify-content: flex-start; }
+    .insumos-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+    .insumos-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}

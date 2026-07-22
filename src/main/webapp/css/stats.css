@@ -1,0 +1,34 @@
+/*
+ * Tarjetas de resumen numerico (recuento), usadas por el historial de
+ * alertas de stock critico. Reutiliza los tokens de gestion.css/main.css
+ * (panel, tabla, toolbar, modal, toast); aqui solo se agrega este componente.
+ */
+
+.metricas-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.6rem;
+}
+.stat-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.1rem 1.3rem;
+}
+.stat-card__label {
+    margin: 0 0 .35rem;
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+.stat-card__valor {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -.02em;
+}
+.stat-card__valor small { font-size: 1rem; color: var(--muted); font-weight: 600; }

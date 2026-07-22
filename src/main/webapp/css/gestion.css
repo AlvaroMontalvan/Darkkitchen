@@ -1,0 +1,855 @@
+:root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1c232d;
+    --border: #262d38;
+    --text: #e6edf3;
+    --muted: #8b97a6;
+    --ok: #22c55e;
+    --warn: #f5a524;
+    --error: #ef4444;
+    --radius: 14px;
+    --shadow: 0 6px 22px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 80% -10%, #1a2230 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Encabezado de seccion ---------- */
+.gestion-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1.4rem 1.8rem;
+    border-bottom: 1px solid var(--border);
+}
+.gestion-top__brand { display: flex; align-items: center; gap: .9rem; }
+.gestion-top__dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, .18);
+}
+.gestion-top h1 { margin: 0; font-size: 1.4rem; letter-spacing: -.02em; }
+.gestion-top p { margin: .1rem 0 0; color: var(--muted); font-size: .82rem; }
+
+.gestion-nav { display: flex; gap: .5rem; flex-wrap: wrap; }
+.gestion-nav a, .btn-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 600;
+    padding: .42rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: color .15s, border-color .15s;
+    display: inline-block;
+    background: transparent;
+    cursor: pointer;
+}
+.gestion-nav a:hover, .btn-link:hover { color: var(--text); border-color: var(--muted); }
+.gestion-nav a.destacado, .btn-link.destacado { color: var(--ok); border-color: var(--ok); font: inherit; }
+
+/* ---------- Avisos de exito / error (reutiliza el patron de inventario) ---------- */
+.aviso {
+    margin: 1rem 1.8rem 0;
+    padding: .8rem 1.1rem;
+    border-radius: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    transition: opacity .35s ease, transform .35s ease;
+}
+.aviso--ok { background: rgba(34, 197, 94, .12); color: var(--ok); border: 1px solid rgba(34, 197, 94, .35); }
+.aviso--error { background: rgba(239, 68, 68, .12); color: var(--error); border: 1px solid rgba(239, 68, 68, .35); }
+.aviso--oculto { opacity: 0; transform: translateY(-10px); }
+
+/* ---------- Layout principal ---------- */
+.gestion-main {
+    padding: 1.8rem;
+    display: grid;
+    gap: 1.4rem;
+}
+.gestion-main--form {
+    grid-template-columns: minmax(0, 720px);
+    justify-content: center;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.75rem;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+}
+.panel h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+.panel__hint { margin: -.6rem 0 1rem; color: var(--muted); font-size: .8rem; }
+
+/* ---------- Formularios ---------- */
+.form { display: grid; gap: .85rem; width: 100%; min-width: 0; }
+.form label {
+    display: grid;
+    gap: .35rem;
+    font-size: .82rem;
+    color: var(--muted);
+    font-weight: 600;
+    min-width: 0;
+}
+.form input, .form select, .form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .6rem .7rem;
+    color: var(--text);
+    font-size: .92rem;
+    font-family: inherit;
+    resize: vertical;
+}
+.form input:focus, .form select:focus, .form textarea:focus {
+    outline: 2px solid var(--warn);
+    outline-offset: 1px;
+    border-color: transparent;
+}
+.form__error { color: var(--error); font-size: .82rem; min-height: 1em; }
+.form__actions { display: flex; gap: .7rem; margin-top: .3rem; }
+
+/* ---------- Selector de color de marca: picker nativo + hex de solo apoyo ---------- */
+.campo-color { display: flex; align-items: center; gap: .6rem; width: 100%; }
+.campo-color input[type="color"] {
+    flex-shrink: 0;
+    width: 46px;
+    height: 38px;
+    padding: 3px;
+    cursor: pointer;
+}
+.campo-color__hex {
+    flex: 1 1 auto;
+    text-transform: uppercase;
+    font-family: "SFMono-Regular", Consolas, "Courier New", monospace;
+    letter-spacing: .03em;
+}
+
+.btn {
+    padding: .7rem 1rem;
+    border: none;
+    border-radius: 10px;
+    font-size: .92rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #0e1116;
+    transition: transform .08s, filter .15s;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.btn--ok { background: var(--ok); }
+.btn--warn { background: var(--warn); }
+.btn--danger { background: var(--error); color: #fff; }
+.btn--ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+.btn--sm { padding: .4rem .75rem; font-size: .8rem; }
+
+/* ---------- Tabla ---------- */
+.tabla { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tabla th, .tabla td {
+    text-align: left;
+    padding: .6rem .5rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+.tabla th {
+    color: var(--muted);
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.tabla .num { text-align: right; }
+.tabla tbody tr:hover { background: var(--surface-2); }
+.tabla__acciones { display: flex; gap: .4rem; flex-wrap: wrap; }
+.vacio { color: var(--muted); text-align: center; padding: 1.4rem; }
+
+.pill {
+    display: inline-block;
+    font-size: .74rem;
+    font-weight: 700;
+    padding: .22rem .6rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+.pill--sin { font-style: italic; }
+.pill--critico { background: rgba(239, 68, 68, .14); border-color: rgba(239, 68, 68, .35); color: var(--error); }
+.pill--bajo { background: rgba(245, 165, 36, .14); border-color: rgba(245, 165, 36, .35); color: var(--warn); }
+
+/* ---------- Receta dinamica (platos) ---------- */
+.receta { display: grid; gap: .6rem; }
+.receta__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, .9fr) auto;
+    gap: .5rem;
+    align-items: end;
+}
+.receta__fila label { margin: 0; min-width: 0; }
+.receta__fila select,
+.receta__fila input { min-width: 0; }
+.receta__quitar {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--error);
+    border-radius: 10px;
+    padding: .6rem .7rem;
+    cursor: pointer;
+    font-weight: 700;
+}
+.receta__agregar {
+    justify-self: start;
+    background: transparent;
+    border: 1px dashed var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: .55rem .9rem;
+    cursor: pointer;
+    font-size: .85rem;
+    font-weight: 600;
+}
+.receta__agregar:hover { border-color: var(--ok); color: var(--ok); }
+
+/* ---------- Tarjeta de confirmacion (eliminar) ---------- */
+.confirmar {
+    max-width: 480px;
+    margin: 3rem auto;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem 1.8rem;
+}
+.confirmar__icono { font-size: 2.4rem; line-height: 1; }
+.confirmar h1 { margin: .7rem 0 .5rem; font-size: 1.25rem; }
+.confirmar p { margin: 0; color: var(--muted); line-height: 1.5; }
+.confirmar__detalle {
+    margin: 1rem 0;
+    padding: .8rem 1rem;
+    background: var(--surface-2);
+    border-radius: 10px;
+    text-align: left;
+    font-size: .9rem;
+}
+.confirmar__acciones {
+    display: flex;
+    gap: .7rem;
+    justify-content: center;
+    margin-top: 1.4rem;
+}
+.confirmar__acciones .btn, .confirmar__acciones .btn-link { min-width: 120px; }
+
+.gestion-nav button.destacado {
+    color: var(--ok);
+    border-color: var(--ok);
+    font: inherit;
+}
+
+/* ---------- Barra de herramientas unica (busqueda/filtros a la izquierda, acciones a la derecha) ----------
+   Mismo patron que .inv-toolbar en Inventario: vive dentro del mismo contenedor con padding que la
+   lista de abajo, para que el buscador quede alineado con el borde izquierdo de las tarjetas/filas. */
+.gestion-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+.gestion-toolbar__buscar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.gestion-toolbar__buscar .buscador { margin-bottom: 0; flex: 0 1 260px; max-width: 300px; }
+/* Buscador de platos: mas protagonista (mas ancho) que el patron general de arriba. */
+.gestion-toolbar__buscar .buscador--platos { flex-basis: 340px; max-width: 420px; }
+.gestion-toolbar__acciones { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; flex-shrink: 0; }
+.filtro-fecha {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 600;
+}
+.filtro-fecha input[type="date"] {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .38rem .7rem;
+    color: var(--text);
+    font-size: .82rem;
+    font-family: inherit;
+    color-scheme: dark;
+}
+body.tema-claro .filtro-fecha input[type="date"] { color-scheme: light; }
+.filtro-fecha input[type="date"]:focus { outline: 2px solid var(--warn); outline-offset: 1px; }
+
+.gestion-toolbar select {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .42rem .8rem;
+    color: var(--text);
+    font-size: .82rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+.gestion-toolbar select:focus { outline: 2px solid var(--warn); outline-offset: 1px; }
+
+/* ---------- Buscador por nombre (mismo patron visual que Inventario) ---------- */
+.buscador { position: relative; margin-bottom: 1rem; }
+.buscador::before {
+    content: "\1F50D";
+    position: absolute;
+    left: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .8rem;
+    opacity: .55;
+    pointer-events: none;
+}
+.input-filtro {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .6rem .8rem .6rem 2.3rem;
+    color: var(--text);
+    font-size: .88rem;
+    font-family: inherit;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.input-filtro::placeholder { color: var(--muted); }
+.input-filtro:hover { border-color: var(--muted); }
+.input-filtro:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .35);
+}
+
+/* ---------- Chips de ingredientes truncados ---------- */
+.pill--mas {
+    color: var(--text);
+    border-style: dashed;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.pill--mas:hover, .pill--mas:focus-visible { background: var(--surface); border-color: var(--muted); color: #fff; }
+
+/* ---------- Acciones de fila con iconos minimalistas ---------- */
+.tabla__accion-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color .15s, color .15s, background .15s;
+}
+.tabla__accion-icono:hover { color: var(--text); border-color: var(--muted); background: var(--surface-2); }
+.tabla__accion-icono--eliminar { color: var(--error); }
+.tabla__accion-icono--eliminar:hover { border-color: var(--error); background: rgba(239, 68, 68, .1); }
+
+/* ---------- Listado de platos: cuadricula de tarjetas de receta, todas con
+   EXACTAMENTE el mismo ancho y alto (altura fija + overflow:hidden como
+   respaldo), con un acabado premium (sombra + profundidad al hover) en vez
+   de bloques de color planos. Orden de lectura: plato -> restaurante ->
+   ingredientes (top 3), separados por una linea muy fina y translucida.
+   Cualquier desborde se trunca, nunca estira la tarjeta -- la receta
+   completa y las acciones viven en paneles flotantes (ver platos.js), no
+   dentro del flujo de la tarjeta. ---------- */
+.plato-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+}
+.plato-card {
+    position: relative;
+    height: 286px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+    padding: 1.4rem 1.45rem;
+    background: #2A2D34;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .22);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.plato-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, .12);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, .38);
+}
+
+/* Fila superior: titulos a la izquierda, menu contextual a la derecha --
+   flex en vez de position:absolute, asi nunca se superponen. El divisor fino
+   y translucido, con su propio padding, es lo que separa la cabecera
+   (plato + restaurante) del cuerpo de la receta. */
+.plato-card__fila-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: .5rem;
+    padding-bottom: .8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.plato-card__titulos { min-width: 0; }
+
+/* 1. Plato: la informacion mas importante, protagonista. Truncado a 2 lineas
+   estrictas con elipsis -- jamas estira la tarjeta. El nombre completo queda
+   disponible como tooltip nativo via el atributo title. */
+.plato-card__nombre {
+    margin: 0 0 .35rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 1.16rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.32;
+    cursor: default;
+}
+
+/* 2. Restaurante: informacion secundaria -- pequeño, gris, semibold, con un
+   punto del color de marca en vez de una barra gruesa o pildora solida. */
+.plato-card__restaurante {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--muted);
+    font-size: .74rem;
+    font-weight: 600;
+}
+.plato-card__dot {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--marca, var(--muted));
+}
+
+/* Menu contextual ("⋮"): gris tenue en reposo, solo se ilumina al pasar el
+   cursor o cuando el menu esta abierto -- no compite con el titulo. */
+.plato-card__menu-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    margin: -.2rem -.3rem 0 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .15s, background .15s;
+}
+.plato-card__menu-btn:hover,
+.plato-card__menu-btn[aria-expanded="true"] { color: var(--text); background: rgba(255, 255, 255, .07); }
+
+/* 3. Ingredientes estilo "menu de alta cocina": tipografia notablemente mas
+   grande y legible, nombre a la izquierda, cantidad tenue estrictamente a la
+   derecha, sin cajas ni bordes. Cada fila trunca a una sola linea (nunca
+   envuelve), asi 3 filas siempre ocupan la misma altura sin importar el
+   contenido, y el espaciado entre filas es generoso para que respiren. */
+.plato-card__ingredientes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    min-width: 0;
+}
+.plato-card__fila-ingrediente {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .8rem;
+    min-width: 0;
+}
+.plato-card__ing-nombre {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #e5e7eb;
+    font-size: .96rem;
+    line-height: 1.5;
+}
+.plato-card__ing-cantidad {
+    flex-shrink: 0;
+    color: #9CA3AF;
+    font-size: .88rem;
+    white-space: nowrap;
+}
+.plato-card__sin {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+    font-style: italic;
+}
+
+/* Indicador de desborde: pildora con fondo semitransparente del color de
+   marca -- invita a abrir la receta completa sin gritar ni saturar. */
+.plato-card__mas-btn {
+    align-self: flex-start;
+    margin-top: .15rem;
+    background: color-mix(in srgb, var(--marca, var(--muted)) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--marca, var(--muted)) 38%, transparent);
+    border-radius: 999px;
+    padding: .32rem .8rem;
+    color: var(--marca, var(--text));
+    font-size: .78rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+.plato-card__mas-btn:hover {
+    background: color-mix(in srgb, var(--marca, var(--muted)) 26%, transparent);
+    border-color: color-mix(in srgb, var(--marca, var(--muted)) 55%, transparent);
+}
+
+/* ---------- Paneles flotantes de la tarjeta: menu "⋮" y popover de la receta
+   completa. position:fixed, posicionados por JS junto al boton que los abre,
+   fuera del flujo/overflow de la tarjeta -- asi ninguno de los dos puede
+   alterar el alto fijo de .plato-card. El popover lleva ademas efecto de
+   vidrio esmerilado (fondo translucido + backdrop-filter) y una sombra fuerte
+   para despegarse claramente del fondo. ---------- */
+.plato-card__menu-flotante,
+.plato-card__popover {
+    position: fixed;
+    z-index: 50;
+    border-radius: 14px;
+    animation: aparece-flotante .12s ease both;
+}
+@keyframes aparece-flotante { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.plato-card__menu-flotante {
+    min-width: 150px;
+    padding: .35rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+.plato-card__menu-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: .55rem .7rem;
+    color: var(--text);
+    font-size: .86rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+.plato-card__menu-item:hover { background: var(--surface); }
+.plato-card__menu-item--danger { color: var(--error); }
+.plato-card__menu-item--danger:hover { background: rgba(239, 68, 68, .1); }
+
+/* Popover de receta completa: vidrio esmerilado sobre el fondo del tablero,
+   borde muy sutil, sombra paralela fuerte para que quede claramente por
+   encima de las tarjetas. */
+.plato-card__popover {
+    min-width: 230px;
+    max-width: 300px;
+    max-height: 340px;
+    overflow-y: auto;
+    background: rgba(28, 32, 40, .82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .1);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .5);
+}
+.plato-card__popover-cabecera {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: .75rem .9rem;
+    background: inherit;
+    backdrop-filter: inherit;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.plato-card__popover-titulo {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 700;
+}
+.plato-card__popover-cerrar {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .15s, background .15s;
+}
+.plato-card__popover-cerrar:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+
+.plato-card__popover-lista { padding: .3rem .9rem .8rem; }
+.plato-card__popover-fila {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .7rem;
+    padding: .45rem 0;
+    color: #e5e7eb;
+    font-size: .87rem;
+}
+.plato-card__popover-fila + .plato-card__popover-fila { border-top: 1px solid rgba(255, 255, 255, .06); }
+.plato-card__popover-cantidad { flex-shrink: 0; color: #9CA3AF; font-size: .82rem; white-space: nowrap; }
+
+/* Boton "Ver receta completa": texto de la marca, sin fondo ni borde, para
+   que se sienta como un enlace discreto en vez de un boton pesado. */
+.plato-card__toggle {
+    align-self: flex-start;
+    margin-top: .1rem;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--marca, var(--muted));
+    font-size: .8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.plato-card__toggle:hover { text-decoration: underline; }
+
+/* ---------- Modal flotante (crear/editar plato, confirmaciones) ---------- */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(2, 6, 12, .6);
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.modal {
+    width: 100%;
+    max-width: 400px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.3rem 1.4rem;
+}
+.modal--plato { max-width: 640px; }
+.modal--ancho { max-width: 720px; }
+.modal h3 { margin: 0 0 .2rem; font-size: 1.1rem; flex-shrink: 0; }
+.modal p.hint { margin: 0 0 1rem; color: var(--muted); font-size: .82rem; flex-shrink: 0; }
+
+/* ---------- Cabecera con icono + resumen estructurado (modal de confirmacion) ---------- */
+.modal__cabecera { display: flex; align-items: center; gap: .6rem; flex-shrink: 0; }
+.modal__cabecera h3 { margin: 0; }
+.modal__icono {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, .14);
+    color: var(--ok);
+    font-size: 1rem;
+    font-weight: 800;
+}
+.modal__icono--danger { background: rgba(239, 68, 68, .14); color: var(--error); }
+.modal__resumen-grid {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .55rem 1.1rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .9rem 1rem;
+    margin: 0 0 1rem;
+    flex-shrink: 0;
+}
+.modal__resumen-grid[hidden] { display: none; }
+.modal__resumen-clave {
+    color: var(--muted);
+    font-size: .76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    align-self: center;
+    white-space: nowrap;
+}
+.modal__resumen-valor {
+    color: #fff;
+    font-weight: 700;
+    font-size: .88rem;
+    overflow-wrap: break-word;
+    align-self: center;
+}
+.modal .form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: .7rem;
+    min-height: 0;
+}
+.modal__scroll {
+    display: grid;
+    gap: .85rem;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    min-height: 0;
+    padding-right: .3rem;
+    margin-right: -.3rem;
+}
+.modal__acciones {
+    display: flex;
+    gap: .6rem;
+    justify-content: flex-end;
+    margin-top: .3rem;
+    flex-shrink: 0;
+}
+.modal__acciones .btn { min-width: 96px; }
+.modal__resumen { margin: 0 0 .3rem; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+
+/* ---------- Directorio de marcas (restaurantes): tarjetas horizontales ---------- */
+.marca-lista {
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+}
+.marca-card {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    /* Acento estructural: borde izquierdo grueso con el color exacto de la marca
+       (asignado en el modal de edicion, o uno de respaldo mientras no se elija ninguno). */
+    border-left: 5px solid var(--marca, var(--border));
+    border-radius: var(--radius);
+    padding: 1rem 1.3rem;
+    transition: background .15s, box-shadow .15s, transform .12s;
+}
+.marca-card:hover {
+    background: var(--surface-2);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--marca) 45%, transparent), 0 6px 18px rgba(0, 0, 0, .3);
+}
+
+.marca-card__avatar {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    background: var(--marca, var(--muted));
+    color: #0e1116;
+    text-transform: uppercase;
+}
+
+.marca-card__info { flex: 1 1 auto; min-width: 0; }
+.marca-card__nombre {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -.01em;
+}
+.marca-card__descripcion {
+    margin: .3rem 0 0;
+    color: var(--muted);
+    font-size: .86rem;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+}
+
+.marca-card__acciones {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+    .receta__fila { grid-template-columns: 1fr; }
+    .marca-card { align-items: flex-start; }
+    .plato-card__fila-superior { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}

@@ -1,0 +1,176 @@
+:root {
+    --bg: #0e1116;
+    --surface: #161b22;
+    --surface-2: #1c232d;
+    --border: #262d38;
+    --text: #e6edf3;
+    --muted: #8b97a6;
+    --listo: #22c55e;
+    --error: #ef4444;
+    --radius: 14px;
+    --shadow: 0 6px 22px rgba(0, 0, 0, .35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 80% -10%, #1a2230 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.menu-head { padding: 1.4rem 1.8rem .4rem; }
+.menu-head h1 { margin: 0; font-size: 1.4rem; letter-spacing: -.02em; }
+.menu-head p { margin: .25rem 0 0; color: var(--muted); font-size: .85rem; }
+
+/* ---------- Contenedor principal (mismo patron que el resto del sistema) ---------- */
+.menu-wrap { padding: 1.8rem; }
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem 1.75rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ---------- Barra de herramientas: buscador + filtros de estado, agrupados ---------- */
+.menu-toolbar { margin-bottom: 1.5rem; }
+.menu-toolbar__buscar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.buscador { position: relative; margin-bottom: 0; flex: 0 1 260px; max-width: 300px; }
+.buscador::before {
+    content: "\1F50D";
+    position: absolute;
+    left: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .8rem;
+    opacity: .55;
+    pointer-events: none;
+}
+.input-filtro {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .6rem .8rem .6rem 2.3rem;
+    color: var(--text);
+    font-size: .88rem;
+    font-family: inherit;
+    transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.input-filtro::placeholder { color: var(--muted); }
+.input-filtro:hover { border-color: var(--muted); }
+.input-filtro:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .35);
+}
+
+/* ---------- Filtro por restaurante/marca: selector nativo con forma de pildora
+   (fondo oscuro, borde redondeado, flecha propia) en vez de un grupo de botones. ---------- */
+.selector-marca { position: relative; display: inline-block; }
+.selector-marca select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    display: block;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .5rem 2.3rem .5rem 1.1rem;
+    font-size: .82rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
+}
+.selector-marca select:hover { border-color: var(--muted); }
+.selector-marca select:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, .35);
+}
+.selector-marca::after {
+    content: "";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
+.filtros-menu { display: flex; gap: .5rem; flex-wrap: wrap; }
+.filtro-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    cursor: pointer;
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .45rem .95rem;
+    font-size: .82rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.filtro-pill:hover { color: var(--text); border-color: var(--muted); }
+.filtro-pill.is-on { color: var(--text); background: var(--surface); border-color: var(--muted); }
+.filtro-pill--ok.is-on { color: var(--listo); border-color: var(--listo); }
+.filtro-pill--error.is-on { color: var(--error); border-color: var(--error); }
+
+/* ---------- Indicador de estado (punto de color), igual que en Panel de control ---------- */
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+    margin-right: .5rem;
+    vertical-align: middle;
+    flex: none;
+}
+.status-dot--rojo { background: var(--error); box-shadow: 0 0 0 3px rgba(239, 68, 68, .18); }
+.status-dot--verde { background: var(--listo); box-shadow: 0 0 0 3px rgba(34, 197, 94, .18); }
+
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.2rem 1.8rem 2rem;
+}
+.panel .menu-grid { padding: 0; }
+
+/* El "plato" circular (.dish-circle y compania) vive en dish-circle.css. */
+
+.menu-vacio {
+    margin: 1.2rem 1.8rem;
+    padding: 1.4rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+}
+.menu-vacio--filtro { grid-column: 1 / -1; margin: 0; }

@@ -1,0 +1,179 @@
+/*
+ * "Plato" circular: tarjeta de disponibilidad usada en Disponibilidad
+ * (disponibilidad-cocinero.jsp). Diseno de ceramica oscura mate con volumen:
+ * ala/borde exterior ligeramente elevado (luz suave arriba-izquierda, sombra
+ * abajo-derecha) y fondo central hundido/concavo; el color de marca ya no es
+ * un aro grueso, sino un fileteado fino justo en el limite interior del plato.
+ *
+ * La vista sigue definiendo sus propios tokens (--surface, --surface-2,
+ * --border, --muted, --error, --listo, --radius) en su :root; este archivo
+ * solo los consume. El color de marca llega por variable inline "--marca" en
+ * el elemento .dish-circle (ver colorDeMarca() en la JSP).
+ */
+
+.dish-circle-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.dish-circle {
+    width: 250px;
+    height: 250px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    /* Ala/borde exterior: degradado radial descentrado (luz arriba-izquierda,
+       tono mas profundo abajo-derecha) para simular volumen ceramico, en vez
+       de un color solido plano. */
+    background: radial-gradient(circle at 32% 26%,
+        color-mix(in srgb, var(--surface-2), white 13%) 0%,
+        var(--surface-2) 45%,
+        color-mix(in srgb, var(--surface-2), black 18%) 100%);
+    border: 1px solid rgba(255, 255, 255, .04);
+    /* Bevel del ala: highlight tenue arriba-izquierda + sombra abajo-derecha
+       (la misma direccion de luz que el degradado de fondo), mas una sombra
+       de contacto para que el plato "flote" sobre la cuadricula. */
+    box-shadow:
+        -4px -5px 9px rgba(255, 255, 255, .045),
+        7px 10px 20px rgba(0, 0, 0, .42),
+        0 1px 0 rgba(255, 255, 255, .03);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2.4rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.dish-circle:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        -4px -5px 10px rgba(255, 255, 255, .05),
+        9px 14px 26px rgba(0, 0, 0, .5),
+        0 1px 0 rgba(255, 255, 255, .04);
+}
+
+/* Circulo interior concentrico: fondo hundido/concavo (sombras inset con la
+   misma direccion de luz arriba-izquierda / sombra abajo-derecha) para
+   simular la base real de un plato. El fileteado de marca vive aqui tambien:
+   un aro delgado y nitido justo en el limite donde el ala cae hacia el fondo,
+   la unica pincelada de color de marca en toda la pieza. Puramente
+   decorativo (queda detras del texto). */
+.dish-circle::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 84%;
+    height: 84%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--surface);
+    box-shadow:
+        inset 5px 6px 13px rgba(0, 0, 0, .55),
+        inset -4px -4px 9px rgba(255, 255, 255, .045),
+        0 0 0 1.5px var(--marca, var(--border));
+    z-index: 0;
+}
+
+/* Todo el contenido real vive por encima del circulo interior decorativo. */
+.dish-circle > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Efecto "ghosting": los bloqueados pasan a segundo plano para que los
+   disponibles resalten de inmediato. */
+.dish-circle--bloqueado { opacity: .7; }
+
+/* El filtro (JS) oculta tarjetas con esta clase en vez de tocar el estilo inline. */
+.hidden { display: none !important; }
+
+.dish-circle__marca {
+    margin: 0;
+    max-width: 100%;
+    color: var(--marca, var(--muted));
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+}
+
+.dish-circle__nombre {
+    margin: .35rem 0;
+    max-width: 100%;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: center;
+}
+
+.estado {
+    flex-shrink: 0;
+    font-size: .68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .28rem .7rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+.estado--disponible { color: #052e16; background: var(--listo); }
+.estado--bloqueado { color: #fff; background: var(--error); }
+
+/* Boton de alerta (solo bloqueados): abre el popover con los insumos faltantes
+   sin agregar texto permanente dentro del circulo. */
+.dish-circle__alerta {
+    flex-shrink: 0;
+    margin-top: .45rem;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: rgba(239, 68, 68, .18);
+    color: var(--error);
+    font-weight: 800;
+    font-size: .85rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, transform .1s;
+}
+.dish-circle__alerta:hover, .dish-circle__alerta:focus-visible { background: rgba(239, 68, 68, .32); }
+.dish-circle__alerta:active { transform: scale(.92); }
+
+/* Popover flotante de insumos faltantes: se posiciona por JS (position: fixed),
+   flota sobre la cuadricula sin alterar su distribucion. */
+.dish-popover {
+    position: fixed;
+    z-index: 80;
+    max-width: 230px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: .65rem .85rem;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dish-circle { transition: none; }
+}
+
+@media (max-width: 560px) {
+    .dish-circle { width: 200px; height: 200px; padding: 1.8rem 1.5rem; }
+}

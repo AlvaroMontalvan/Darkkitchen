@@ -1,0 +1,21 @@
+# Maven build output
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# SmartTomcat plugin config
+.smarttomcat/
+
+# Claude Code local settings
+.claude/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
